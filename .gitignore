@@ -1,5 +1,6 @@
-# Config locale Cursor / hooks Impeccable (ne pas versionner)
+# Config locale IDE / assistants (ne pas versionner)
 .cursor/
+.claude/
 .impeccable/
 
 .env
