@@ -73,6 +73,42 @@ def test_screening_upload_read_image_and_diagnosis(client):
     assert diagnosis.json()["diagnosis"] == "mild"
     assert "review:" in diagnosis.json()["blockchain_status"]
 
+def test_screening_response_includes_ai_enrichment(client, monkeypatch):
+    monkeypatch.setenv("AI_TEST_SCENARIO", "completed")
+    token = token_for(client)
+    headers = {"Authorization": f"Bearer {token}"}
+    upload = client.post(
+        "/api/v1/screenings",
+        headers=headers,
+        data={"patient_id": "1"},
+        files={"image": ("retina.png", make_png(), "image/png")},
+    )
+    assert upload.status_code == 201, upload.text
+    body = upload.json()
+    assert body["ai_status"] == "completed"
+    assert body["ai_patient_message"] == "Signes légers."
+    assert body["recommendations"] == ["Contrôle glycémie"]
+    assert body["simulated_constants"] == {"clarte_papille": 0.8}
+    assert body["refer_to_doctor"] is False
+
+
+def test_create_patient(client):
+    token = token_for(client)
+    headers = {"Authorization": f"Bearer {token}"}
+    response = client.post(
+        "/api/v1/patients",
+        headers=headers,
+        json={
+            "patient_code": "WEB-001",
+            "first_name": "Marie",
+            "last_name": "Web",
+            "birth_date": "1975-03-12",
+        },
+    )
+    assert response.status_code == 201, response.text
+    assert response.json()["patient_code"] == "WEB-001"
+
+
 def test_invalid_image_rejected(client):
     token = token_for(client)
     response = client.post(

@@ -3,6 +3,7 @@
 import json
 
 from .agent_prompts import SYSTEM_PROMPT, build_user_prompt
+from .constants_demo import normalize_simulated_constants
 from .rodium_client import (
     create_rodium_client,
     rodium_agent_model,
@@ -57,8 +58,10 @@ def run_agent(stage: int, stage_label: str, risk_score: float) -> dict:
         data = json.loads(raw)
         data.setdefault("refer_to_doctor", stage >= 2)
         data.setdefault("patient_message", _PATIENT_MESSAGES.get(stage, _PATIENT_MESSAGES[2]))
-        data.setdefault("simulated_constants", {})
         data.setdefault("recommendations", _BASE_RECOMMENDATIONS[:2])
+        data["simulated_constants"] = normalize_simulated_constants(
+            data.get("simulated_constants")
+        )
         data["agent_model"] = model
         return data
     except Exception:

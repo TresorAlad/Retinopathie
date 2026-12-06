@@ -38,4 +38,8 @@ pytest tests/ -q
 
 Le test live `/predict` ne s'exécute que si `RODIUMAI_API_KEY` est défini.
 
+## Constantes simulées (pédagogie)
+
+En plus du stade et du message patient, l’agent peut renvoyer `simulated_constants` : acuité visuelle, PIO, épaisseurs rétine/macula, diamètre des vaisseaux, rapport cup/disc (`ia/core/constants_demo.py`). Ces valeurs sont **simulées par le LLM** pour la démo ; elles ne remplacent pas OCT, tonométrie ou examen clinique.
+
 > Démonstration pédagogique, pas un dispositif médical.

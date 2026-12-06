@@ -1,24 +1,38 @@
-# Interface web (React + Vite)
+# Dashboard médecin (React + Vite)
 
-Prototype exporté depuis la branche GitHub **`origin/appliMobile`** (racine du dépôt, hors dossier Flutter `depiste_retino/`).
+Interface web pour **ophtalmologues / médecins** : consultation des dépistages envoyés par l’application mobile, validation diagnostique, patients et lecture de la blockchain locale.
 
-C’est une maquette **AI Studio** (Gemini) : formulaire patient, caméra navigateur et zone résultats. Ce n’est pas encore le dashboard médecin JWT décrit dans [backend/README.md](../backend/README.md) ; la liaison `POST /api/v1/mobile/scan` du backend peut servir de référence pour brancher l’UI.
+L’API est le backend FastAPI (`JWT Bearer`). Voir [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
 
 ## Prérequis
 
 - Node.js 20+
+- Backend en marche sur le port 8000 (Docker ou local)
 
-## Démarrage
+## Configuration
 
 ```bash
 cd frontend
-cp .env.example .env.local
-# Renseigner GEMINI_API_KEY si vous utilisez les appels Gemini côté maquette.
+cp .env.example .env
+# VITE_API_BASE_URL=http://localhost:8000
 npm install
 npm run dev
 ```
 
-Application par défaut : http://localhost:3000
+Application : http://localhost:3000
+
+Identifiants médecin : créés via `backend/scripts/create_doctor.py` (voir [backend/README.md](../backend/README.md)).
+
+## Fonctionnalités MVP
+
+- Connexion `POST /api/v1/auth/login`
+- Liste et détail des dépistages (`/api/v1/screenings`)
+- Image rétinienne chiffrée côté serveur (`.../image`)
+- Validation `PATCH .../diagnosis`
+- Patients (`GET` / `POST /api/v1/patients`)
+- Blockchain (`GET /api/v1/blockchain/blocks`, santé `/api/v1/health/blockchain`)
+
+Les **constantes simulées** affichées sont générées par l’agent IA à titre pédagogique ; ce ne sont pas des mesures cliniques instrumentées.
 
 ## Build
 
@@ -27,6 +41,6 @@ npm run build
 npm run preview
 ```
 
-## Historique Git
+## Proxy de développement
 
-Import monorepo : même source que l’app mobile sur `appliMobile`, séparée en `mobile/depiste_retino/` (Flutter) et `frontend/` (React).
+`vite.config.ts` peut proxifier `/api` vers le backend si `VITE_API_BASE_URL` est défini au lancement de Vite.

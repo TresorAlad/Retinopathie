@@ -7,11 +7,25 @@ from PIL import Image
 from app.services.blockchain_service import (
     find_anchor_block,
     find_patient_record,
+    merge_blockchain_status,
     register_patient_record,
     reset_chain_for_tests,
     validate_chain_integrity,
 )
 from tests.test_api import make_png, token_for
+
+
+def test_merge_blockchain_status_not_configured():
+    assert merge_blockchain_status("not_configured", "review:3") == "review:3"
+    assert merge_blockchain_status("registered:1", "review:2") == "registered:1;review:2"
+    assert merge_blockchain_status("registered:1", "not_configured") == "registered:1"
+
+
+def test_get_block_unknown_index_returns_404(client):
+    token = token_for(client)
+    headers = {"Authorization": f"Bearer {token}"}
+    response = client.get("/api/v1/blockchain/blocks/99999", headers=headers)
+    assert response.status_code == 404
 
 
 def test_patient_record_anchor():

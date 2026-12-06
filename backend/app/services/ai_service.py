@@ -131,7 +131,7 @@ def analyze_retinal_image(image_bytes: bytes) -> dict[str, Any]:
         }
 
     stage_num = data.get("stage", 0)
-    api_stage = STAGE_MAP.get(stage_num)
+    api_stage = STAGE_MAP.get(stage_num) if stage_num in STAGE_MAP else None
     confidence = data.get("risk_score")
     if confidence is not None:
         confidence = float(confidence)

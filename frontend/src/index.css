@@ -46,16 +46,16 @@
   --color-on-tertiary-fixed: #291800;
   --color-on-tertiary-fixed-variant: #633f00;
 
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #fff8f5;
-  color: #1d1b19;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -1,4 +1,7 @@
+# Config locale Cursor / hooks Impeccable (ne pas versionner)
 .cursor/
+.impeccable/
+
 .env
 backend/.env
 ia/.env

@@ -105,6 +105,8 @@ async def mobile_scan(
     if len(content) > max_bytes:
         raise HTTPException(status_code=413, detail="Image trop volumineuse.")
 
+    image_format = _validate_image(content)
+
     ai = analyze_retinal_image(content)
 
     if ai.get("status") == "rejected" or ai.get("retinal_image_valid") is False:
@@ -121,7 +123,6 @@ async def mobile_scan(
             detail="Service IA indisponible ou non configuré.",
         )
 
-    image_format = _validate_image(content)
     digest = hashlib.sha256(content).hexdigest()
     filename = uuid.uuid4().hex
     store_encrypted_image(filename, content)

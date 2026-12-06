@@ -3,6 +3,20 @@ from tests.test_api import make_png, token_for
 MOBILE_HEADERS = {"X-Mobile-Api-Key": "test-mobile-key"}
 
 
+def test_mobile_scan_rejects_invalid_image_before_ia(client):
+    response = client.post(
+        "/api/v1/mobile/scan",
+        headers=MOBILE_HEADERS,
+        data={
+            "patient_code": "M-bad-img",
+            "first_name": "Test",
+            "last_name": "Image",
+        },
+        files={"image": ("fake.png", b"not-an-image", "image/png")},
+    )
+    assert response.status_code == 400
+
+
 def test_mobile_scan_rejects_overlong_names(client):
     long_name = "A" * 61
     response = client.post(

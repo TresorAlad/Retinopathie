@@ -195,8 +195,10 @@ def register_diagnosis_review(
 
 
 def merge_blockchain_status(current: str, review_status: str) -> str:
-    if current == "not_configured" or review_status == "not_configured":
-        return current if review_status == "not_configured" else f"{current};{review_status}"
+    if review_status == "not_configured":
+        return current
+    if current == "not_configured":
+        return review_status
     return f"{current};{review_status}"
 
 
@@ -344,7 +346,10 @@ def get_decrypted_block(index: int) -> dict[str, Any] | None:
     block = _get_chain().get_block(index)
     if block is None or index == 0:
         return None
-    data = decrypt_data(block.data, get_or_create_key())
+    try:
+        data = decrypt_data(block.data, get_or_create_key())
+    except Exception:
+        return None
     return {
         "index": block.index,
         "hash": block.hash,

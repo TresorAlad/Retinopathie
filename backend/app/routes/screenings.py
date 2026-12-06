@@ -1,8 +1,8 @@
 import hashlib
 import io
-import os
 import uuid
-from pathlib import Path
+import os
+
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from fastapi.responses import Response
 from PIL import Image, UnidentifiedImageError
@@ -62,6 +62,12 @@ async def create_screening(
 
     try:
         ai = analyze_retinal_image(content)
+        if os.getenv("AI_SERVICE_URL", "").strip() and ai.get("status") == "error":
+            delete_encrypted_image(filename)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Service IA indisponible.",
+            )
         screening = Screening(
             patient_id=patient.id,
             created_by_id=current_user.id,
@@ -102,7 +108,7 @@ async def create_screening(
             ) from exc
         db.commit()
         db.refresh(screening)
-        return screening
+        return ScreeningResponse.from_screening(screening)
     except HTTPException:
         raise
     except Exception:
@@ -121,7 +127,8 @@ def list_screenings(
     query = db.query(Screening)
     if patient_id is not None:
         query = query.filter(Screening.patient_id == patient_id)
-    return query.order_by(Screening.id.desc()).offset(skip).limit(limit).all()
+    rows = query.order_by(Screening.id.desc()).offset(skip).limit(limit).all()
+    return [ScreeningResponse.from_screening(row) for row in rows]
 
 @router.get("/{screening_id}", response_model=ScreeningResponse)
 def get_screening(
@@ -132,7 +139,7 @@ def get_screening(
     screening = db.query(Screening).filter(Screening.id == screening_id).first()
     if screening is None:
         raise HTTPException(status_code=404, detail="Dépistage introuvable.")
-    return screening
+    return ScreeningResponse.from_screening(screening)
 
 @router.get("/{screening_id}/image")
 def get_screening_image(
@@ -199,4 +206,4 @@ def update_diagnosis(
         ) from exc
     db.commit()
     db.refresh(screening)
-    return screening
+    return ScreeningResponse.from_screening(screening)
