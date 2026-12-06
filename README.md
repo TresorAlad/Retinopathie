@@ -2,7 +2,7 @@
 
 Monorepo de dépistage de la rétinopathie diabétique : **backend**, **IA** et **blockchain**.
 
-Le client **mobile (Flutter)** est sous [`mobile/`](mobile/README.md). Le **dashboard médecin (React)** n’est pas encore dans ce dépôt ; l’API backend sert les deux parcours.
+Le **mobile (Flutter)** est sous [`mobile/`](mobile/README.md). Une **interface web React** (prototype AI Studio) est sous [`frontend/`](frontend/README.md). Le **dashboard médecin** JWT complet reste à brancher sur l’API backend.
 
 ## Modules
 
@@ -12,6 +12,7 @@ Le client **mobile (Flutter)** est sous [`mobile/`](mobile/README.md). Le **dash
 | [ia/](ia/README.md) | Flask `POST /predict` via **Rodium AI** (vision + agent) |
 | [blockchain/](blockchain/README.md) | Chaîne locale chiffrée, types de blocs dont `mobile_scan` |
 | [mobile/](mobile/README.md) | Application Flutter **Dépiste Retino** (scan + ML Kit on-device) |
+| [frontend/](frontend/README.md) | Prototype React/Vite (branche `appliMobile` sur GitHub) |
 
 ## Flux mobile (côté serveur)
 
@@ -42,6 +43,6 @@ python -m pytest -q
 ## Intégration futures équipes
 
 - **Mobile** : app dans [mobile/depiste_retino](mobile/depiste_retino) ; API `POST /api/v1/mobile/scan`, voir [mobile/depiste_retino/docs/API_INTEGRATION.md](mobile/depiste_retino/docs/API_INTEGRATION.md).
-- **React médecin** : JWT + `GET/POST/PATCH` screenings, `GET /api/v1/blockchain/blocks` pour l'historique des blocs.
+- **Web / médecin** : prototype dans [frontend/](frontend) ; API JWT `GET/POST/PATCH` screenings, `GET /api/v1/blockchain/blocks`.
 
 Architecture détaillée IA : [ia/Arch_Gen_.md](ia/Arch_Gen_.md).

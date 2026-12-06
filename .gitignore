@@ -27,3 +27,9 @@ mobile/**/ios/.symlinks/
 mobile/**/android/.gradle/
 mobile/**/android/local.properties
 mobile/**/android/**/GeneratedPluginRegistrant.java
+
+# Frontend (Vite / React)
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
