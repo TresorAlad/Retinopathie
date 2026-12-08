@@ -21,15 +21,20 @@ Le **mobile (Flutter)** est sous [`mobile/`](mobile/README.md) (agent de santé)
 3. Si œil valide : création du dépistage + **un** bloc `mobile_scan`.
 4. Réponse JSON : `refer_to_doctor`, `patient_message`, `blockchain_block_index`, etc.
 
-## Démarrer
+## Démarrer (Docker)
 
 ```bash
-cd backend
-docker compose up -d --build
+cd backend && ./scripts/prepare-env.sh   # une fois
+cd ..
+./scripts/docker-build-all.sh            # build api + ia + web + vérif pytest/frontend
+docker compose --env-file backend/.env up -d
 ```
 
 - API : http://localhost:8000/docs
 - IA : http://localhost:8001/health
+- Web médecin : http://localhost:3000
+
+Détails : [docs/DOCKER.md](docs/DOCKER.md).
 
 ## Tests
 

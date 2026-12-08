@@ -17,6 +17,8 @@ API FastAPI pour l'application de dépistage de la rétinopathie diabétique.
 
 ## Démarrage avec Docker (recommandé)
 
+Stack complète (API + IA + **web médecin** + Postgres) : voir [docs/DOCKER.md](../docs/DOCKER.md) à la racine (`./scripts/docker-build-all.sh`).
+
 Exécute les commandes depuis le dossier **`Retinopathie/backend`** (pas l'ancien nom `diabetic-retinopathy-backend`).
 
 Créer **`backend/.env`** (obligatoire pour Docker : `FERNET_KEY` et `JWT_SECRET_KEY` ne doivent jamais être versionnés) :
@@ -37,6 +39,7 @@ docker compose up -d --build
 - API : http://localhost:8000
 - Santé : http://localhost:8000/api/v1/health
 - Documentation interactive : http://localhost:8000/docs
+- Dashboard médecin (nginx) : http://localhost:3000
 
 `DATABASE_URL` pour Docker est fourni par `docker-compose.yml` (service `db`). Les autres variables viennent de `.env`.
 
