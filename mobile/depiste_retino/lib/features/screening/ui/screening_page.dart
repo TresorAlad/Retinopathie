@@ -5,6 +5,7 @@ import '../../../core/constants/app_dimens.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/scroll_utils.dart';
 import '../logic/screening_controller.dart';
+import 'widgets/api_setup_banner.dart';
 import 'widgets/app_header.dart';
 import 'widgets/capture_card.dart';
 import 'widgets/disclaimer_card.dart';
@@ -131,6 +132,7 @@ class _ScreeningPageState extends State<ScreeningPage> {
                         // Section d'introduction bienveillante
                         const IntroSection(),
                         const SizedBox(height: AppDimens.blockSpacing),
+                        const ApiSetupBanner(),
 
                         // Carte formulaire patient
                         PatientInfoCard(

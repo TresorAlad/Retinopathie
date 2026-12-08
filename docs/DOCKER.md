@@ -46,7 +46,19 @@ docker compose --env-file .env up -d --build
 
 Inclut le même fichier que la racine via `include`.
 
+## Application mobile
+
+L’API est exposée sur le port **8000** ; l’app Flutter ne communique pas via le port 3000 (web médecin).
+
+```bash
+docker compose --env-file backend/.env up -d
+./scripts/test-mobile-api-reachability.sh
+MOBILE_TARGET=emulator ./scripts/mobile-run.sh
+```
+
+Guide complet : [MOBILE_CONNECT.md](MOBILE_CONNECT.md).
+
 ## Hors scope Docker
 
-- **Mobile Flutter** : build APK/IPA avec le SDK local (`mobile/depiste_retino`).
+- **Build APK/IPA** Flutter (SDK local) — seule la **connexion HTTP** à l’API est documentée ci‑dessus.
 - Clé **Rodium** : optionnelle dans `backend/.env` / variables `RODIUMAI_*` pour l’inférence live.

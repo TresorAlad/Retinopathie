@@ -3,8 +3,12 @@ abstract final class ApiConfig {
   // URL ngrok fournie au lancement avec --dart-define=API_BASE_URL=...
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://api.example.invalid',
+    defaultValue: '',
   );
+
+  /// Faux si l'app a été lancée sans --dart-define / dart_defines.json.
+  static bool get isConfigured =>
+      baseUrl.isNotEmpty && !baseUrl.contains('example.invalid');
 
   static const String analyzePath = '/api/v1/mobile/scan';
 

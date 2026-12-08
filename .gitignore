@@ -19,6 +19,7 @@ ia/train/
 *.db-journal
 
 # Flutter (mobile/depiste_retino)
+mobile/depiste_retino/dart_defines.json
 mobile/**/build/
 mobile/**/.dart_tool/
 mobile/**/.flutter-plugins
