@@ -101,7 +101,7 @@ def analyze_retinal_image(image_bytes: bytes) -> dict[str, Any]:
     if not base:
         return _pending()
 
-    timeout = float(os.getenv("AI_SERVICE_TIMEOUT_SEC", "60"))
+    timeout = float(os.getenv("AI_SERVICE_TIMEOUT_SEC", "180"))
     try:
         with httpx.Client(timeout=timeout) as client:
             response = client.post(

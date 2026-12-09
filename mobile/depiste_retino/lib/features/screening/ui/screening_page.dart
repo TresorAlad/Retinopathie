@@ -83,15 +83,23 @@ class _ScreeningPageState extends State<ScreeningPage> {
         break;
     }
 
-    // Temporisation minimale pour laisser le temps au framework de construire le widget
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      ScrollUtils.scrollToTarget(
-        scrollController: _scrollController,
-        targetKey: targetKey,
-        context: context,
-        alignCenter: alignCenter,
-      );
-    });
+    void scrollOnce({int attempt = 0}) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final hasContext = targetKey.currentContext != null;
+        if (!hasContext && attempt < 3) {
+          scrollOnce(attempt: attempt + 1);
+          return;
+        }
+        ScrollUtils.scrollToTarget(
+          scrollController: _scrollController,
+          targetKey: targetKey,
+          context: context,
+          alignCenter: alignCenter,
+        );
+      });
+    }
+
+    scrollOnce();
   }
 
   @override

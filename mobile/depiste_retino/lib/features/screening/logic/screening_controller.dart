@@ -196,18 +196,16 @@ class ScreeningController extends ChangeNotifier {
         patientCode: _lastPatientCode!,
       );
 
-      // 3. Appel de l'API avec délai maximal de 60s
       final apiResult = await _apiService.analyze(request);
 
       _result = apiResult;
       _isDone = true;
+      _error = null;
       _scrollController.add(ScrollTarget.results);
     } on ScreeningError catch (err) {
       _error = err;
       if (err == ScreeningError.timeout) {
-        // En cas de délai dépassé, la photo doit être obligatoirement reprise
-        _photoBytes = null;
-        _scrollController.add(ScrollTarget.capture);
+        _scrollController.add(ScrollTarget.preview);
       }
       // Pour les erreurs de connexion ou serveur indisponible, la photo est conservée
     } catch (_) {

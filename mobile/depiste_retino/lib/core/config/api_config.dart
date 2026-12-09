@@ -22,8 +22,13 @@ abstract final class ApiConfig {
 
   static const String responseTextKey = 'patient_message';
 
-  /// Délai maximal pour l'ensemble de la requête (imposé par le cahier des charges).
-  static const Duration timeout = Duration(seconds: 60);
+  /// Délai maximal (vision + agent Rodium côté serveur, jusqu'à ~3 min).
+  /// Surcharge : --dart-define=ANALYZE_TIMEOUT_SEC=180
+  static Duration get timeout {
+    const raw = String.fromEnvironment('ANALYZE_TIMEOUT_SEC', defaultValue: '180');
+    final sec = int.tryParse(raw) ?? 180;
+    return Duration(seconds: sec.clamp(30, 300));
+  }
 
   /// URI complète vers le point de terminaison d'analyse.
   static Uri get analyzeUri => Uri.parse('$baseUrl$analyzePath');

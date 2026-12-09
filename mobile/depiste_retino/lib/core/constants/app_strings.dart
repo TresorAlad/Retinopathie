@@ -68,7 +68,8 @@ abstract final class AppStrings {
   static const String step2Sub =
       'Évaluation simultanée de la pâleur et de la fatigue conjonctivale.';
   static const String loadingNote =
-      'Synthèse et unification des marqueurs bilatéraux… Élaboration de votre bilan global.';
+      'L\'analyse IA peut prendre jusqu\'à 3 minutes selon la connexion. '
+      'Merci de patienter sans fermer l\'application.';
   static const String resultsTitle = 'Résultats de l\'analyse';
   static const String resultsLabel = 'BILAN GLOBAL UNIFIÉ';
   static const String today = 'Aujourd\'hui à';
@@ -80,5 +81,5 @@ abstract final class AppStrings {
   static const String errNoConnection = 'Pas de connexion';
   static const String errServer = 'Serveur indisponible';
   static const String errTimeout =
-      'Le délai d\'attente est dépassé. Veuillez reprendre la photo.';
+      'L\'analyse a pris trop de temps (3 min max). Vérifiez le réseau et réessayez.';
 }

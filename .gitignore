@@ -36,5 +36,9 @@ mobile/**/android/**/GeneratedPluginRegistrant.java
 # Frontend (Vite / React)
 frontend/node_modules/
 frontend/dist/
+.deploy-export/
+*.pem
+retinelogie.pem
+
 frontend/.env.local
 frontend/.env.*.local
