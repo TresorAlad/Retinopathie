@@ -22,6 +22,13 @@ export class ApiError extends Error {
   }
 }
 
+let onUnauthorized: (() => void) | null = null;
+
+/** Appelé par AuthProvider : déconnexion + redirection si le JWT expire ou est invalide. */
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  onUnauthorized = handler;
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
@@ -53,6 +60,11 @@ export async function apiRequest<T>(
       }
     } catch {
       /* ignore */
+    }
+    const isAuthRoute = path.startsWith('/api/v1/auth/');
+    if (response.status === 401 && !isAuthRoute) {
+      clearToken();
+      onUnauthorized?.();
     }
     throw new ApiError(response.status, detail);
   }

@@ -2,12 +2,20 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { clearToken, getToken, login as apiLogin, setToken } from '../api/client';
+import {
+  clearToken,
+  getToken,
+  login as apiLogin,
+  setToken,
+  setUnauthorizedHandler,
+} from '../api/client';
 
 type AuthContextValue = {
   token: string | null;
@@ -18,7 +26,20 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [token, setTokenState] = useState<string | null>(() => getToken());
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      clearToken();
+      setTokenState(null);
+      navigate('/login', {
+        replace: true,
+        state: { reason: 'session_expired' as const },
+      });
+    });
+    return () => setUnauthorizedHandler(null);
+  }, [navigate]);
 
   const signIn = useCallback(async (email: string, password: string) => {
     const jwt = await apiLogin(email, password);

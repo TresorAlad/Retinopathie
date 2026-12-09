@@ -20,17 +20,21 @@ services:
       timeout: 5s
       retries: 10
 
+  # Réseau hôte : certains environnements bloquent la sortie HTTPS depuis les conteneurs ;
+  # l'API backend joint l'IA via host.docker.internal:8001.
   ia:
     build:
       context: ./ia
       dockerfile: Dockerfile
-    ports:
-      - "8001:8001"
+    network_mode: host
+    env_file:
+      - path: ia/.env
+        required: false
     environment:
-      RODIUMAI_API_KEY: ${RODIUMAI_API_KEY:-}
       RODIUMAI_BASE_URL: ${RODIUMAI_BASE_URL:-https://api.rodiumai.io/v1}
       RODIUMAI_VISION_MODEL: ${RODIUMAI_VISION_MODEL:-openai/gpt-4o}
       RODIUMAI_AGENT_MODEL: ${RODIUMAI_AGENT_MODEL:-openai/gpt-4o-mini}
+      RODIUMAI_TIMEOUT_SEC: ${RODIUMAI_TIMEOUT_SEC:-180}
 
   api:
     build:
@@ -38,6 +42,8 @@ services:
       dockerfile: backend/Dockerfile
     ports:
       - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file:
       - path: backend/.env
         required: false
@@ -51,7 +57,9 @@ services:
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       FERNET_KEY: ${FERNET_KEY:?Définir FERNET_KEY dans backend/.env}
       MAX_IMAGE_SIZE_MB: ${MAX_IMAGE_SIZE_MB:-10}
-      AI_SERVICE_URL: http://ia:8001
+      AI_SERVICE_URL: http://host.docker.internal:8001
+      AI_SERVICE_TIMEOUT_SEC: ${AI_SERVICE_TIMEOUT_SEC:-180}
+      SEED_DEMO_SCREENINGS: ${SEED_DEMO_SCREENINGS:-true}
       MOBILE_API_KEY: ${MOBILE_API_KEY:-dev-mobile-api-key-change-me}
       BLOCKCHAIN_POW_DIFFICULTY: ${BLOCKCHAIN_POW_DIFFICULTY:-2}
     volumes:

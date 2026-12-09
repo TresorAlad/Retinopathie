@@ -3,7 +3,10 @@
 import json
 
 from .agent_prompts import SYSTEM_PROMPT, build_user_prompt
-from .constants_demo import normalize_simulated_constants
+from .constants_demo import (
+    normalize_simulated_constants,
+    simulated_constants_for_stage,
+)
 from .rodium_client import (
     create_rodium_client,
     rodium_agent_model,
@@ -28,7 +31,7 @@ _BASE_RECOMMENDATIONS = [
 def _rule_based_enrichment(stage: int, stage_label: str, risk_score: float) -> dict:
     refer = stage >= 2 or risk_score >= 0.55
     return {
-        "simulated_constants": {},
+        "simulated_constants": simulated_constants_for_stage(stage, risk_score),
         "recommendations": _BASE_RECOMMENDATIONS[: 2 + min(stage, 2)],
         "refer_to_doctor": refer,
         "patient_message": _PATIENT_MESSAGES.get(stage, _PATIENT_MESSAGES[2]),
@@ -59,9 +62,10 @@ def run_agent(stage: int, stage_label: str, risk_score: float) -> dict:
         data.setdefault("refer_to_doctor", stage >= 2)
         data.setdefault("patient_message", _PATIENT_MESSAGES.get(stage, _PATIENT_MESSAGES[2]))
         data.setdefault("recommendations", _BASE_RECOMMENDATIONS[:2])
-        data["simulated_constants"] = normalize_simulated_constants(
-            data.get("simulated_constants")
-        )
+        constants = normalize_simulated_constants(data.get("simulated_constants"))
+        if not constants:
+            constants = simulated_constants_for_stage(stage, risk_score)
+        data["simulated_constants"] = constants
         data["agent_model"] = model
         return data
     except Exception:

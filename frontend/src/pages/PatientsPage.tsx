@@ -1,11 +1,15 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { UserPlus } from 'lucide-react';
 
+import { LoadingState } from '../components/ui/LoadingState';
+import { PageHeader } from '../components/ui/PageHeader';
 import { apiRequest } from '../api/client';
 import type { Patient } from '../types';
 
 export function PatientsPage() {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [patientCode, setPatientCode] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -18,7 +22,9 @@ export function PatientsPage() {
   }
 
   useEffect(() => {
-    load().catch((e) => setError(e instanceof Error ? e.message : 'Erreur'));
+    load()
+      .catch((e) => setError(e instanceof Error ? e.message : 'Erreur'))
+      .finally(() => setLoading(false));
   }, []);
 
   async function onCreate(e: FormEvent) {
@@ -47,62 +53,96 @@ export function PatientsPage() {
     }
   }
 
+  if (loading) {
+    return <LoadingState label="Chargement des patients…" />;
+  }
+
   return (
     <div>
-      <h2 className="text-xl font-semibold">Patients</h2>
-      {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
+      <PageHeader
+        title="Patients"
+        description="Créez un dossier ou consultez les identifiants déjà enregistrés."
+      />
+
+      {error && (
+        <p className="mb-4 rounded-lg border border-red-200 bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]">
+          {error}
+        </p>
+      )}
 
       <form
         onSubmit={onCreate}
-        className="mt-6 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-5"
+        className="card-pro animate-fade-up mb-8 grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-6"
+        style={{ animationDelay: '50ms' }}
       >
         <input
           required
-          placeholder="Code patient (ex. PAT-042)"
+          placeholder="Code patient"
           value={patientCode}
           onChange={(e) => setPatientCode(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="input-field text-sm lg:col-span-1"
         />
         <input
           required
           placeholder="Prénom"
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="input-field text-sm"
         />
         <input
           required
           placeholder="Nom"
           value={lastName}
           onChange={(e) => setLastName(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="input-field text-sm"
         />
         <input
           type="date"
           value={birthDate}
           onChange={(e) => setBirthDate(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="input-field text-sm"
+          aria-label="Date de naissance"
         />
         <button
           type="submit"
           disabled={creating}
-          className="rounded-lg bg-teal-700 py-2 text-sm font-medium text-white hover:bg-teal-800 disabled:opacity-60"
+          className="btn-primary py-2.5 text-sm sm:col-span-2 lg:col-span-2"
         >
-          Créer
+          <UserPlus className="h-4 w-4" aria-hidden />
+          {creating ? 'Enregistrement…' : 'Ajouter le patient'}
         </button>
       </form>
 
-      <ul className="mt-6 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
-        {patients.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-            <span className="font-medium">
-              {p.last_name.toUpperCase()} {p.first_name}
+      <ul
+        className="card-pro animate-fade-up divide-y divide-[var(--color-border)] overflow-hidden"
+        style={{ animationDelay: '100ms' }}
+      >
+        {patients.map((p, i) => (
+          <li
+            key={p.id}
+            className="table-row-interactive flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm"
+            style={{ animationDelay: `${120 + i * 35}ms` }}
+          >
+            <div>
+              <p className="font-semibold text-[var(--color-ink)]">
+                {p.last_name.toUpperCase()} {p.first_name}
+              </p>
+              {p.birth_date && (
+                <p className="mt-0.5 text-xs text-[var(--color-ink-muted)]">
+                  Né(e) le{' '}
+                  {new Date(p.birth_date).toLocaleDateString('fr-FR')}
+                </p>
+              )}
+            </div>
+            <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-[var(--color-ink-muted)]">
+              {p.patient_code}
             </span>
-            <span className="text-slate-500">{p.patient_code}</span>
           </li>
         ))}
         {patients.length === 0 && (
-          <li className="px-4 py-8 text-center text-slate-500">Aucun patient.</li>
+          <li className="px-5 py-14 text-center text-sm text-[var(--color-ink-muted)]">
+            Aucun patient enregistré. Utilisez le formulaire ci-dessus.
+          </li>
         )}
       </ul>
     </div>

@@ -3,6 +3,7 @@ export type Screening = {
   patient_id: number;
   ai_status: string;
   ai_stage: string | null;
+  ai_stage_label?: string | null;
   ai_confidence: number | null;
   image_quality: string | null;
   retinal_image_valid: boolean | null;
@@ -27,14 +28,6 @@ export type Patient = {
   created_at: string;
 };
 
-export type BlockchainBlock = {
-  index: number;
-  hash: string;
-  type: string | null;
-  summary?: Record<string, unknown>;
-  timestamp?: string;
-};
-
 export const STAGE_OPTIONS = [
   { value: 'no_dr', label: 'Aucune RD' },
   { value: 'mild', label: 'Légère' },
@@ -50,4 +43,6 @@ export const CONSTANTS_LABELS: Record<string, string> = {
   epaisseur_macula: 'Épaisseur de la macula',
   diametre_vaisseaux: 'Diamètre des vaisseaux',
   rapport_cup_disc: 'Rapport cup/disc',
+  duree_diabete: 'Durée du diabète (déclaratif)',
+  indice_risque_ia: 'Indice de risque IA (simulation)',
 };

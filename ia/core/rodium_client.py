@@ -35,4 +35,9 @@ def create_rodium_client():
     key = rodium_api_key()
     if not key:
         raise RuntimeError("RODIUMAI_API_KEY manquant.")
-    return OpenAI(api_key=key, base_url=rodium_base_url())
+    timeout_sec = float(os.getenv("RODIUMAI_TIMEOUT_SEC", "180"))
+    return OpenAI(
+        api_key=key,
+        base_url=rodium_base_url(),
+        timeout=timeout_sec,
+    )

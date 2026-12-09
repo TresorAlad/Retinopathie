@@ -93,8 +93,10 @@ def analyze_retina_bytes(raw: bytes) -> dict[str, Any]:
     if stage_label not in STAGE_LABELS.values():
         stage_label = STAGE_LABELS.get(stage, stage_label)
 
-    risk = float(data.get("risk_score", 0.0))
+    risk = float(data.get("risk_score", data.get("prob_eye", 0.0)) or 0.0)
     risk = max(0.0, min(1.0, risk))
+    if risk <= 0.0:
+        risk = {0: 0.12, 1: 0.30, 2: 0.55, 3: 0.78, 4: 0.92}.get(stage, 0.2)
     refer = bool(data.get("refer_to_doctor", stage >= 2))
 
     return {

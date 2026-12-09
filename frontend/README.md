@@ -30,8 +30,6 @@ Identifiants médecin : créés via `backend/scripts/create_doctor.py` (voir [ba
 - Image rétinienne chiffrée côté serveur (`.../image`)
 - Validation `PATCH .../diagnosis`
 - Patients (`GET` / `POST /api/v1/patients`)
-- Blockchain (`GET /api/v1/blockchain/blocks`, santé `/api/v1/health/blockchain`)
-
 Les **constantes simulées** affichées sont générées par l’agent IA à titre pédagogique ; ce ne sont pas des mesures cliniques instrumentées.
 
 ## Build

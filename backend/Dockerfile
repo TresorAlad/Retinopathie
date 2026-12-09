@@ -16,7 +16,10 @@ RUN pip install --no-cache-dir --upgrade pip \
 
 COPY backend/app ./app
 COPY backend/scripts ./scripts
+COPY backend/fixtures ./fixtures
 COPY blockchain ./blockchain
+COPY docker/api-entrypoint.sh /app/api-entrypoint.sh
+RUN chmod +x /app/api-entrypoint.sh
 
 RUN mkdir -p /app/storage /app/blockchain_data
 
@@ -24,4 +27,4 @@ ENV BLOCKCHAIN_DATA_DIR=/app/blockchain_data
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["/app/api-entrypoint.sh"]

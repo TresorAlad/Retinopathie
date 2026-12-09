@@ -33,6 +33,7 @@ docker compose --env-file backend/.env up -d
 - API : http://localhost:8000/docs
 - IA : http://localhost:8001/health
 - Web médecin : http://localhost:3000
+- **Données démo** : 8 dépistages `DEMO-*` ingérés par l’IA au démarrage de l’API (persistants dans les volumes Docker — voir [backend/fixtures/demo/README.md](backend/fixtures/demo/README.md)).
 
 Détails : [docs/DOCKER.md](docs/DOCKER.md).
 

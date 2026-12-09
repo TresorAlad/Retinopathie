@@ -35,6 +35,15 @@ Migration base (volume Postgres existant) :
 docker compose --env-file backend/.env exec api python -m scripts.migrate_db
 ```
 
+### Données de démo (8 dépistages médecin)
+
+Au démarrage, l’API ingère jusqu’à **8 cas** `DEMO-01` … `DEMO-08` via le **service IA** (idempotent : jamais de doublon). Voir [backend/fixtures/demo/README.md](../backend/fixtures/demo/README.md).
+
+- Persistance : volumes `pgdata` + `image_storage` — un simple `up --build` **ne efface pas** les données.
+- **Ne pas** utiliser `docker compose down -v` si vous voulez garder les dépistages.
+- Désactiver l’ingestion auto : `SEED_DEMO_SCREENINGS=false` dans `backend/.env`.
+- Relancer manuellement : `./scripts/seed-demo-screenings.sh`
+
 Médecin de test : voir [backend/README.md](../backend/README.md) (`create_doctor`).
 
 ## Depuis `backend/`
