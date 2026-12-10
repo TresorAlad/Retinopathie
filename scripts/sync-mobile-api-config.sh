@@ -33,8 +33,12 @@ case "$MODE" in
   custom)
     BASE_URL="${MOBILE_API_BASE_URL:?Définir MOBILE_API_BASE_URL (ex. https://xxx.ngrok-free.dev)}"
   ;;
+  server)
+    BASE_URL="${MOBILE_API_BASE_URL:-http://16.171.61.145:8000}"
+  ;;
   *)
-    echo "Usage: $0 [emulator|lan|custom]" >&2
+    echo "Usage: $0 [emulator|lan|server|custom]" >&2
+    echo "  server : API AWS (défaut http://16.171.61.145:8000)" >&2
     echo "  custom : MOBILE_API_BASE_URL=https://..." >&2
     exit 1
   ;;

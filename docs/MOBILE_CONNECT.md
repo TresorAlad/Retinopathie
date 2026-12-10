@@ -17,7 +17,8 @@ L’API écoute sur **0.0.0.0:8000** (port publié par Compose).
 |--------|----------------|----------|
 | **Émulateur Android** | `http://10.0.2.2:8000` | `MOBILE_TARGET=emulator ./scripts/mobile-run.sh` |
 | **Téléphone sur le même Wi‑Fi** | `http://<IP-LAN-PC>:8000` | `MOBILE_TARGET=lan ./scripts/mobile-run.sh` |
-| **Internet (ngrok, etc.)** | `https://…` | `MOBILE_API_BASE_URL=https://xxx.ngrok-free.dev MOBILE_TARGET=custom ./scripts/sync-mobile-api-config.sh custom` puis `flutter run --dart-define-from-file=dart_defines.json` |
+| **Serveur AWS** | `http://16.171.61.145:8000` | `./scripts/build-mobile-apk-server.sh` ou `./scripts/sync-mobile-api-config.sh server` |
+| **Internet (ngrok, etc.)** | `https://…` | `MOBILE_API_BASE_URL=https://xxx.ngrok-free.dev ./scripts/sync-mobile-api-config.sh custom` puis `flutter run --dart-define-from-file=dart_defines.json` |
 
 La clé **`API_KEY`** est lue automatiquement depuis **`MOBILE_API_KEY`** dans `backend/.env` (fichier local `dart_defines.json`, non versionné).
 

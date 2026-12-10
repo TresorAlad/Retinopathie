@@ -35,6 +35,18 @@ export DEPLOY_KEY=/chemin/vers/retinelogie.pem
 
 Le script vérifie `http://127.0.0.1:8001/health` sur le serveur (`rodium_configured: true` attendu).
 
+## Logs en direct (serveur)
+
+Blockchain et API tournent dans le **même conteneur** `api` ; deux commandes filtrées :
+
+| Cible | Sur le serveur (`~/Retinopathie`) | Depuis votre Mac |
+|--------|-----------------------------------|------------------|
+| **Blockchain** | `./scripts/server-logs-blockchain.sh` | `DEPLOY_HOST=ubuntu@16.171.61.145 DEPLOY_KEY=./retinelogie.pem ./scripts/server-logs-blockchain.sh` |
+| **API** | `./scripts/server-logs-api.sh` | `DEPLOY_HOST=ubuntu@16.171.61.145 DEPLOY_KEY=./retinelogie.pem ./scripts/server-logs-api.sh` |
+
+Brut (sans filtre) : `sudo docker compose --env-file backend/.env logs -f api`  
+Service IA seul : `sudo docker compose --env-file backend/.env logs -f ia`
+
 ## Vérification (sur le serveur)
 
 ```bash
