@@ -1,0 +1,96 @@
+# Stack complète du monorepo — lancer depuis la racine :
+#   backend/scripts/prepare-env.sh   (une fois, crée backend/.env)
+#   docker compose --env-file backend/.env up -d --build
+#
+# Build uniquement (runtime + vérif CI) :
+#   ./scripts/docker-build-all.sh
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: diabetic_retinopathy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d diabetic_retinopathy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Réseau hôte : certains environnements bloquent la sortie HTTPS depuis les conteneurs ;
+  # l'API backend joint l'IA via host.docker.internal:8001.
+  ia:
+    build:
+      context: ./ia
+      dockerfile: Dockerfile
+    network_mode: host
+    env_file:
+      - path: ia/.env
+        required: false
+    environment:
+      RODIUMAI_BASE_URL: ${RODIUMAI_BASE_URL:-https://api.rodiumai.io/v1}
+      RODIUMAI_VISION_MODEL: ${RODIUMAI_VISION_MODEL:-openai/gpt-4o}
+      RODIUMAI_AGENT_MODEL: ${RODIUMAI_AGENT_MODEL:-openai/gpt-4o-mini}
+      RODIUMAI_TIMEOUT_SEC: ${RODIUMAI_TIMEOUT_SEC:-180}
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - path: backend/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/diabetic_retinopathy
+      STORAGE_DIR: /app/storage
+      BLOCKCHAIN_DATA_DIR: /app/blockchain_data
+      BLOCKCHAIN_ENABLED: "true"
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Définir JWT_SECRET_KEY dans backend/.env (./backend/scripts/prepare-env.sh)}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      FERNET_KEY: ${FERNET_KEY:?Définir FERNET_KEY dans backend/.env}
+      MAX_IMAGE_SIZE_MB: ${MAX_IMAGE_SIZE_MB:-10}
+      AI_SERVICE_URL: http://host.docker.internal:8001
+      AI_SERVICE_TIMEOUT_SEC: ${AI_SERVICE_TIMEOUT_SEC:-180}
+      SEED_DEMO_SCREENINGS: ${SEED_DEMO_SCREENINGS:-true}
+      MOBILE_API_KEY: ${MOBILE_API_KEY:-dev-mobile-api-key-change-me}
+      BLOCKCHAIN_POW_DIFFICULTY: ${BLOCKCHAIN_POW_DIFFICULTY:-2}
+    volumes:
+      - image_storage:/app/storage
+      - blockchain_data:/app/blockchain_data
+    depends_on:
+      db:
+        condition: service_healthy
+      ia:
+        condition: service_started
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+  # Profil ci : build l'image qui exécute pytest + npm run build pendant docker build.
+  verify:
+    profiles: ["ci"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ci
+    image: retinopathie-verify:local
+
+volumes:
+  pgdata:
+  image_storage:
+  blockchain_data:

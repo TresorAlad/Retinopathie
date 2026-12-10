@@ -1,0 +1,3 @@
+# Compatibilité : depuis backend/, le stack complet est défini à la racine.
+include:
+  - path: ../docker-compose.yml

@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "patient_code_prefix": "DEMO-",
+  "cases": [
+    {
+      "patient_code": "DEMO-01",
+      "first_name": "Amadou",
+      "last_name": "Diallo",
+      "birth_date": "1980-03-12",
+      "image": "demo_01.jpg"
+    },
+    {
+      "patient_code": "DEMO-02",
+      "first_name": "Fatou",
+      "last_name": "Ndiaye",
+      "birth_date": "1975-07-22",
+      "image": "demo_02.jpg"
+    },
+    {
+      "patient_code": "DEMO-03",
+      "first_name": "Jean",
+      "last_name": "Mbarga",
+      "birth_date": "1968-11-05",
+      "image": "demo_03.jpg"
+    },
+    {
+      "patient_code": "DEMO-04",
+      "first_name": "Aïcha",
+      "last_name": "Koné",
+      "birth_date": "1990-01-18",
+      "image": "demo_04.jpg"
+    },
+    {
+      "patient_code": "DEMO-05",
+      "first_name": "Paul",
+      "last_name": "Essomba",
+      "birth_date": "1955-09-30",
+      "image": "demo_05.jpg"
+    },
+    {
+      "patient_code": "DEMO-06",
+      "first_name": "Marie",
+      "last_name": "Fouda",
+      "birth_date": "1988-06-14",
+      "image": "demo_06.jpg"
+    },
+    {
+      "patient_code": "DEMO-07",
+      "first_name": "Ibrahim",
+      "last_name": "Sow",
+      "birth_date": "1972-12-08",
+      "image": "demo_07.jpg"
+    },
+    {
+      "patient_code": "DEMO-08",
+      "first_name": "Claire",
+      "last_name": "Ngono",
+      "birth_date": "1995-04-25",
+      "image": "demo_08.jpg"
+    }
+  ]
+}
